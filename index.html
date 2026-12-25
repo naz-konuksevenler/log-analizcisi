@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Log Analizcisi</title>
+</head>
+<body>
+  <h2>Basit Log & Anomali Analizcisi</h2>
+  <textarea id="girdi" rows="7" cols="50">192.168.1.10 SUCCESS
+185.220.101.4 FAILED
+185.220.101.4 FAILED
+185.220.101.4 FAILED
+185.220.101.4 FAILED
+10.0.0.5 SUCCESS</textarea><br>
+  <button onclick="analizEt()">Analiz Et</button>
+  <pre id="cikti"></pre>
+
+  <script>
+    function analizEt() {
+      const satirlar = document.getElementById("girdi").value.split("\n");
+      const sayac = {};
+
+      for (const s of satirlar) {
+        if (s.includes("FAILED")) {
+          const ip = s.trim().split(" ")[0];
+          sayac[ip] = (sayac[ip] || 0) + 1;
+        }
+      }
+
+      let rapor = "";
+      for (const ip in sayac) {
+        const durum = sayac[ip] >= 3 ? "ŞÜPHELİ (olası brute-force)" : "Düşük";
+        rapor += `${ip} -> ${sayac[ip]} FAILED | ${durum}\n`;
+      }
+
+      document.getElementById("cikti").textContent = rapor || "Başarısız giriş yok.";
+    }
+  </script>
+</body>
+</html>
